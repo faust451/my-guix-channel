@@ -24,6 +24,7 @@
   #:use-module (gnu packages clojure)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages xml)
+  #:use-module (guix utils)
   #:use-module (gnu packages databases)
   #:use-module (gnu packages serialization))
 
@@ -37,7 +38,16 @@
               (uri (string-append
                      "https://cache.ruby-lang.org/pub/ruby/3.2/ruby-" version ".tar.xz"))
               (sha256
-               (base32 "08wy2ishjwbccfsrd0iwmyadbwjzrpyxnk74wcrf7163gq7jsdab"))))))
+               (base32 "08wy2ishjwbccfsrd0iwmyadbwjzrpyxnk74wcrf7163gq7jsdab"))))
+    ;; Upstream phase patches a test file that 3.2.2 does not ship.
+    (arguments
+     (substitute-keyword-arguments (package-arguments ruby)
+       ((#:phases phases)
+        `(modify-phases ,phases
+           (add-after (quote unpack) (quote create-missing-rdoc-test)
+             (lambda _
+               (mkdir-p "test/rdoc")
+               (invoke "touch" "test/rdoc/rdoc_parser_test.rb")))))))))
 
 (define-public bundler-pt
   (package
@@ -98,7 +108,7 @@
     (arguments
      (substitute-keyword-arguments
       (package-arguments babashka)
-      ((#:patchelf-plan _) ''(("bb" ("zlib"))))))))
+      ((#:patchelf-plan old-plan) ''(("bb" ("zlib"))))))))
 
 (define-public clojure-tools-moon
   (package
