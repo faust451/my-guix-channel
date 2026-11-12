@@ -94,13 +94,11 @@
 
 (define-public babashka-moon
   (package/inherit babashka
-		   (name "babashka-moon")
-		   (arguments
-		    (list
-		     #:patchelf-plan
-		     ''(("bb" ("zlib")))
-		     #:install-plan
-		     ''(("bb" "/bin/"))))))
+    (name "babashka-moon")
+    (arguments
+     (substitute-keyword-arguments
+      (package-arguments babashka)
+      ((#:patchelf-plan _) ''(("bb" ("zlib"))))))))
 
 (define-public clojure-tools-moon
   (package
