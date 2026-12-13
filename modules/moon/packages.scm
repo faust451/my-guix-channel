@@ -18,13 +18,13 @@
 (define-public claude-cli
   (package
     (name "claude-cli")
-    (version "2.1.304")
+    (version "2.1.346")
     (source (origin
               (method url-fetch)
               (uri (string-append
                     "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/"
                     version "/linux-x64/claude"))
-              (sha256 (base32 "04kry90z38qvxl47adzxqjf4z5pcxhi77l09ljkij5k3hibi63za"))))
+              (sha256 (base32 "01hd48623dj3f6ki0868ka858n1j2pm493dvhma1lxbk3gnznvdp"))))
     (build-system binary-build-system)
     (arguments
      (list
